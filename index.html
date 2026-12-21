@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umar Reyaz | Portfolio</title>
+  <meta name="description" content="Portfolio of Umar Reyaz: projects, skills and contact." />
+  <link rel="icon" href="https://github.com/umarreyaz1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========== NAV ========== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">UR<span>.</span></a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" aria-label="Toggle dark mode">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1>Umar Reyaz</h1>
+          <!-- EDIT: your role / title -->
+          <h2 class="role">Developer &amp; Student</h2>
+          <!-- EDIT: one or two sentences about what you do -->
+          <p class="lead">
+            I build clean, simple and useful things for the web. Welcome to my
+            corner of the internet. Here you'll find my projects and how to reach me.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View my work</a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <!-- EDIT: replace with your own photo, e.g. src="images/me.jpg" -->
+          <img src="https://github.com/umarreyaz1.png" alt="Photo of Umar Reyaz" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About me</h2>
+        <div class="about-grid">
+          <!-- EDIT: write a short paragraph about yourself -->
+          <p>
+            I'm Umar, someone who enjoys learning new technologies and turning
+            ideas into working projects. I care about writing code that is easy to
+            read and building interfaces that are pleasant to use.
+          </p>
+          <p>
+            When I'm not coding, I'm exploring new tools, working on side projects
+            and improving my skills one project at a time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <!-- EDIT: add or remove skills -->
+        <ul class="skills">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Python</li>
+          <li>Git &amp; GitHub</li>
+          <li>Responsive Design</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects">
+          <!-- Copy one <article> block per project -->
+          <article class="card">
+            <h3>Portfolio Website</h3>
+            <p>
+              This site: a responsive personal portfolio built with HTML, CSS and
+              JavaScript, hosted on GitHub Pages.
+            </p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/umarreyaz1/umarreyaz1.github.io" target="_blank" rel="noopener">Code →</a>
+            </div>
+          </article>
+
+          <!-- EDIT: replace with a real project -->
+          <article class="card">
+            <h3>Project Two</h3>
+            <p>A short description of what this project does and what you learned building it.</p>
+            <ul class="tags"><li>Tech</li><li>Stack</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/umarreyaz1" target="_blank" rel="noopener">Code →</a>
+            </div>
+          </article>
+
+          <!-- EDIT: replace with a real project -->
+          <article class="card">
+            <h3>Project Three</h3>
+            <p>A short description of what this project does and what you learned building it.</p>
+            <ul class="tags"><li>Tech</li><li>Stack</li></ul>
+            <div class="card-links">
+              <a href="https://github.com/umarreyaz1" target="_blank" rel="noopener">Code →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section alt">
+      <div class="container contact">
+        <h2 class="section-title">Let's connect</h2>
+        <p class="lead">Have a question, an opportunity, or just want to say hi? My inbox is open.</p>
+        <div class="contact-links">
+          <!-- EDIT: put your real email address here -->
+          <a class="btn btn-primary" href="mailto:your.email@example.com">Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/umarreyaz1" target="_blank" rel="noopener">GitHub</a>
+          <!-- EDIT: add your LinkedIn URL, or delete this line -->
+          <a class="btn btn-ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Umar Reyaz. Built with HTML, CSS &amp; JS.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
