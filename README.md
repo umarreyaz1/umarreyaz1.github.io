@@ -50,6 +50,6 @@ git add . && git commit -m "Add photo" && git push
 | Contact form email | `CONTACT_EMAIL` at the top of `script.js` |
 | Colors | `:root` at the top of `style.css` |
 
-Sections, in order: Hero → About → What I Do → My Approach → Experience & Education → Gallery → Kind Words → Contact → FAQ → Call to action → Footer.
+Sections, in order: Hero → About → What I Do → Gallery → My Approach → Experience & Education → Kind Words → Contact → FAQ → Call to action → Footer.
 
 To preview locally, open `index.html` in a browser.
