@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" preserveAspectRatio="xMidYMid slice">
+  <!-- Placeholder portrait. Replace with a real photo (e.g. images/portrait.jpg) and update the src in index.html -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef5f7"/>
+      <stop offset="1" stop-color="#c3d9e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="600" fill="url(#bg)"/>
+  <g opacity=".5" fill="none" stroke="#9fbfcb" stroke-width="2">
+    <path d="M0 120h70l12-28 16 56 20-80 18 52h344"/>
+  </g>
+  <circle cx="240" cy="250" r="86" fill="#0b4f6e"/>
+  <path d="M60 600c0-118 80-190 180-190s180 72 180 190z" fill="#0b4f6e"/>
+  <path d="M196 412l44 70 44-70" fill="none" stroke="#eef5f7" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M152 430c-10 50 2 92 38 106" fill="none" stroke="#f88068" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="194" cy="540" r="12" fill="none" stroke="#f88068" stroke-width="7"/>
+</svg>

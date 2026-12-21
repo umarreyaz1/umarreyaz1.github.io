@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Placeholder photo. Replace with a real photo (e.g. images/profile.jpg) and update the src in index.html -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcebf0"/>
+      <stop offset="1" stop-color="#b8d2dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="158" r="72" fill="#0b4f6e"/>
+  <path d="M52 400c0-92 66-150 148-150s148 58 148 150z" fill="#0b4f6e"/>
+  <path d="M164 252l36 58 36-58" fill="none" stroke="#dcebf0" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M128 268c-8 40 2 72 30 84" fill="none" stroke="#f88068" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="160" cy="356" r="10" fill="none" stroke="#f88068" stroke-width="6"/>
+</svg>

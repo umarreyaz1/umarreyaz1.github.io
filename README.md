@@ -1,18 +1,23 @@
 # umarreyaz1.github.io
 
-Personal portfolio website of Umar Reyaz, hosted on GitHub Pages.
+Portfolio website of Umar Riyaz, Emergency Staff Nurse, hosted on GitHub Pages.
 
 **Live site:** https://umarreyaz1.github.io
 
 ## Editing
 
-Everything is plain HTML/CSS/JS, so there's no build step.
+Plain HTML/CSS/JS, so there's no build step. To preview, open `index.html` in a browser.
 
-- `index.html`: content. Search for `EDIT:` comments to find what to personalize.
-- `style.css`: colors and layout. Change `--accent` at the top to change the theme color.
-- `script.js`: dark mode, mobile menu and scroll animations.
+| What | Where |
+|---|---|
+| All text (search for `EDIT:`) | `index.html` |
+| Photos | Put your photos in `images/` (e.g. `profile.jpg`, `portrait.jpg`), then change `images/profile.svg` / `images/portrait.svg` in `index.html` to the new names |
+| Contact form email | `CONTACT_EMAIL` at the top of `script.js` |
+| Colors | `:root` at the top of `style.css` |
 
-To preview locally, open `index.html` in a browser.
+Sections, in order: Hero → About → What I Do → My Approach → Experience & Education → Kind Words → Contact → FAQ → Call to action → Footer.
+
+The contact form opens the visitor's email app with the message filled in, since GitHub Pages has no server.
 
 ## Publishing changes
 

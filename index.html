@@ -3,156 +3,427 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Umar Reyaz | Portfolio</title>
-  <meta name="description" content="Portfolio of Umar Reyaz: projects, skills and contact." />
-  <link rel="icon" href="https://github.com/umarreyaz1.png" />
+  <title>Umar Riyaz | Emergency Staff Nurse</title>
+  <meta name="description" content="Umar Riyaz, Emergency Staff Nurse: experience, skills, education and contact." />
+  <link rel="icon" href="images/profile.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- ========== NAV ========== -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#home" class="logo">UR<span>.</span></a>
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button class="theme-btn" aria-label="Toggle dark mode">◐</button>
-      </nav>
-    </div>
-  </header>
 
-  <main>
-    <!-- ========== HERO ========== -->
-    <section id="home" class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">Hello, I'm</p>
-          <h1>Umar Reyaz</h1>
-          <!-- EDIT: your role / title -->
-          <h2 class="role">Developer &amp; Student</h2>
-          <!-- EDIT: one or two sentences about what you do -->
-          <p class="lead">
-            I build clean, simple and useful things for the web. Welcome to my
-            corner of the internet. Here you'll find my projects and how to reach me.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View my work</a>
-            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+<!-- ================= ICON SPRITE (no need to edit) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+  <symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 12 0v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12h6"/><path d="M12 9v6"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="i-kit" viewBox="0 0 24 24"><path d="M12 11v4"/><path d="M14 13h-4"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M18 6v14"/><path d="M6 6v14"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><path d="m15.48 12.89 1.51 8.53a.5.5 0 0 1-.81.47l-3.58-2.69a1 1 0 0 0-1.2 0l-3.59 2.69a.5.5 0 0 1-.81-.47l1.51-8.53"/><circle cx="12" cy="8" r="6"/></symbol>
+  <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-ecg" viewBox="0 0 300 120"><path d="M0 70h70l10-22 12 44 16-88 18 104 12-38h40l8-14 8 22 8-8h78"/></symbol>
+</svg>
+
+<!-- ================= NAV ================= -->
+<header class="nav-wrap">
+  <nav class="nav container" aria-label="Main">
+    <a href="#home" class="brand">
+      <img src="images/profile.svg" alt="" />
+      <span>Umar Riyaz</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn btn-teal nav-cta-mobile">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <a href="#contact" class="btn btn-teal nav-cta">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-mail"/></svg></span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section id="home" class="hero">
+    <svg class="doodle d-syringe" aria-hidden="true"><use href="#i-syringe"/></svg>
+    <svg class="doodle d-steth" aria-hidden="true"><use href="#i-stethoscope"/></svg>
+    <svg class="doodle d-ecg" aria-hidden="true"><use href="#i-ecg"/></svg>
+    <svg class="doodle d-kit" aria-hidden="true"><use href="#i-kit"/></svg>
+
+    <div class="hero-stage container">
+      <div class="arc" aria-hidden="true"></div>
+      <span class="float-badge fb-white" aria-hidden="true"><svg class="ic"><use href="#i-stethoscope"/></svg></span>
+      <span class="float-badge fb-coral" aria-hidden="true"><svg class="ic"><use href="#i-heart-pulse"/></svg></span>
+
+      <div class="hero-photo">
+        <!-- EDIT: replace with your photo, e.g. images/profile.jpg -->
+        <img src="images/profile.svg" alt="Portrait of Umar Riyaz" />
+      </div>
+
+      <div class="hero-proof">
+        <div class="proof-dots" aria-hidden="true">
+          <span class="dot-coral"><svg class="ic"><use href="#i-heart"/></svg></span>
+          <span class="dot-white"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <span class="dot-aqua"><svg class="ic"><use href="#i-activity"/></svg></span>
+        </div>
+        <div>
+          <!-- EDIT: your department / hospital -->
+          <strong>Emergency Department</strong>
+          <span>Triage · Trauma · Resuscitation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero-copy">
+      <p class="hero-kicker">Hi, I'm Umar Riyaz</p>
+      <h1 class="hero-title">Emergency Staff Nurse</h1>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="section">
+    <div class="container about">
+      <div class="about-img reveal">
+        <!-- EDIT: replace with your photo, e.g. images/portrait.jpg -->
+        <img src="images/portrait.svg" alt="Umar Riyaz at work" />
+      </div>
+      <div class="about-body reveal">
+        <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>About Me</span>
+        <h2 class="h-xl">Calm in the chaos, caring at the core.</h2>
+        <!-- EDIT: write a few lines about yourself -->
+        <p class="lead">
+          I'm Umar, an emergency staff nurse who thrives in fast-paced, high-pressure
+          settings. From triage to resuscitation, I focus on rapid assessment, clear
+          teamwork and treating every patient with dignity, especially on their hardest day.
+        </p>
+        <div class="quote-card">
+          <p>Every patient deserves to feel safe, heard and cared for.</p>
+          <span class="quote-ic"><svg class="ic"><use href="#i-heart-pulse"/></svg></span>
+        </div>
+        <a href="#experience" class="btn">Get to Know Me <span class="btn-ic"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+    <div class="container"><hr class="rule" /></div>
+  </section>
+
+  <!-- ================= SKILLS / WHAT I DO ================= -->
+  <section id="skills" class="section section-tight-top">
+    <div class="container">
+      <div class="section-head split reveal">
+        <div>
+          <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>What I Do</span>
+          <h2 class="h-xl">Emergency care, from door to discharge</h2>
+        </div>
+        <a href="#contact" class="btn">Work With Me <span class="btn-ic"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      </div>
+
+      <!-- EDIT: change titles, text and tags to match your skills -->
+      <div class="services">
+        <article class="service reveal">
+          <header><svg class="ic ic-lg"><use href="#i-clipboard"/></svg><h3>Triage &amp; Rapid Assessment</h3></header>
+          <div class="service-visual"><svg class="ic"><use href="#i-clipboard"/></svg></div>
+          <p>Prioritizing patients quickly and accurately so the most critical receive care first.</p>
+          <ul class="chips"><li>Triage</li><li>Vital signs</li><li>ECG</li></ul>
+        </article>
+        <article class="service reveal">
+          <header><svg class="ic ic-lg"><use href="#i-activity"/></svg><h3>Trauma &amp; Resuscitation</h3></header>
+          <div class="service-visual"><svg class="ic"><use href="#i-activity"/></svg></div>
+          <p>Working within the resus team during trauma calls, cardiac arrests and life-support interventions.</p>
+          <ul class="chips"><li>BLS / ACLS</li><li>Trauma care</li><li>Airway support</li></ul>
+        </article>
+        <article class="service reveal">
+          <header><svg class="ic ic-lg"><use href="#i-kit"/></svg><h3>Acute &amp; Critical Care</h3></header>
+          <div class="service-visual"><svg class="ic"><use href="#i-kit"/></svg></div>
+          <p>Monitoring and stabilizing acutely unwell patients: IV therapy, medication administration and close observation.</p>
+          <ul class="chips"><li>IV therapy</li><li>Medication safety</li><li>Monitoring</li></ul>
+        </article>
+        <article class="service reveal">
+          <header><svg class="ic ic-lg"><use href="#i-users"/></svg><h3>Patient &amp; Family Support</h3></header>
+          <div class="service-visual"><svg class="ic"><use href="#i-users"/></svg></div>
+          <p>Explaining care in plain language and keeping patients and families informed, reassured and involved.</p>
+          <ul class="chips"><li>Communication</li><li>Education</li><li>Advocacy</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPROACH ================= -->
+  <section class="section section-aqua">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>My Approach</span>
+        <h2 class="h-xl">How I care when every second counts</h2>
+      </div>
+      <div class="mosaic">
+        <div class="tile tile-white reveal"><svg class="ic"><use href="#i-clipboard"/></svg></div>
+        <div class="tile tile-text reveal"><h3>Assess Quickly</h3><p>Spot what matters most and escalate early.</p></div>
+        <div class="tile tile-coral reveal"><svg class="ic"><use href="#i-zap"/></svg></div>
+        <div class="tile tile-text reveal"><h3>Act Decisively</h3><p>Deliver safe, evidence-based care without delay.</p></div>
+        <div class="tile tile-text reveal"><h3>Communicate Clearly</h3><p>Keep the team, patients and families on the same page.</p></div>
+        <div class="tile tile-teal reveal"><svg class="ic"><use href="#i-message"/></svg></div>
+        <div class="tile tile-text reveal"><h3>Care With Compassion</h3><p>Treat every person with dignity and kindness.</p></div>
+        <div class="tile tile-white reveal"><svg class="ic"><use href="#i-heart"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE & EDUCATION ================= -->
+  <section id="experience" class="section">
+    <div class="container exp">
+      <div class="exp-head reveal">
+        <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>Experience &amp; Education</span>
+        <h2 class="h-xl">A foundation built on practice</h2>
+      </div>
+      <!-- EDIT: replace hospital/college names and years -->
+      <div class="exp-list">
+        <article class="exp-item reveal">
+          <div>
+            <h3>Emergency Staff Nurse</h3>
+            <p class="exp-meta">Hospital Name · 20XX – Present</p>
+            <p>Frontline care in a busy emergency department, from triage through stabilization and handover.</p>
+          </div>
+          <span class="exp-ic"><svg class="ic"><use href="#i-hospital"/></svg></span>
+        </article>
+        <article class="exp-item reveal">
+          <div>
+            <h3>Bachelor of Science in Nursing</h3>
+            <p class="exp-meta">College / University Name · 20XX – 20XX</p>
+            <p>Nursing theory and clinical training across medical, surgical and critical care settings.</p>
+          </div>
+          <span class="exp-ic"><svg class="ic"><use href="#i-grad"/></svg></span>
+        </article>
+        <article class="exp-item reveal">
+          <div>
+            <h3>Certifications</h3>
+            <p class="exp-meta">BLS · ACLS · PALS · TNCC</p>
+            <p>Life-support and trauma nursing certifications, kept current.</p>
+          </div>
+          <span class="exp-ic"><svg class="ic"><use href="#i-award"/></svg></span>
+        </article>
+        <article class="exp-item reveal">
+          <div>
+            <h3>Continuing Education</h3>
+            <p class="exp-meta">Ongoing professional development</p>
+            <p>Workshops, simulations and courses that keep my practice up to date.</p>
+          </div>
+          <span class="exp-ic"><svg class="ic"><use href="#i-book"/></svg></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KIND WORDS ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>Kind Words</span>
+        <h2 class="h-xl">What colleagues &amp; patients say</h2>
+      </div>
+      <!-- EDIT: replace each placeholder with a real quote, name and role (or delete cards you don't need) -->
+      <div class="quotes">
+        <figure class="q q-aqua reveal">
+          <blockquote>“A quote from a charge nurse or supervisor about how you handle a busy shift.”</blockquote>
+          <figcaption><span class="avatar">S</span><span><strong>Supervisor Name</strong>Charge Nurse, ED</span></figcaption>
+        </figure>
+        <figure class="q q-teal reveal">
+          <blockquote>“A few words from a doctor you've worked alongside during trauma or resus calls.”</blockquote>
+          <figcaption><span class="avatar">D</span><span><strong>Doctor Name</strong>Emergency Physician</span></figcaption>
+        </figure>
+        <figure class="q q-coral reveal">
+          <blockquote>“Feedback from a patient or family member about the care and reassurance you gave.”</blockquote>
+          <figcaption><span class="avatar">P</span><span><strong>Patient Name</strong>Patient</span></figcaption>
+        </figure>
+        <figure class="q q-coral reveal">
+          <blockquote>“A line from a colleague about your teamwork, reliability or mentoring.”</blockquote>
+          <figcaption><span class="avatar">C</span><span><strong>Colleague Name</strong>Staff Nurse</span></figcaption>
+        </figure>
+        <figure class="q q-teal reveal">
+          <blockquote>“Praise from a performance review, award or thank-you card.”</blockquote>
+          <figcaption><span class="avatar">R</span><span><strong>Recognition</strong>Source</span></figcaption>
+        </figure>
+        <figure class="q q-aqua reveal">
+          <blockquote>“Any other short recommendation, for example from LinkedIn.”</blockquote>
+          <figcaption><span class="avatar">N</span><span><strong>Name</strong>Title</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>Get in Touch</span>
+        <h2 class="h-xl">Let's work together</h2>
+      </div>
+      <div class="contact">
+        <div class="contact-side reveal">
+          <div class="contact-panel">
+            <h3>Open to opportunities in emergency &amp; acute care nursing.</h3>
+            <!-- EDIT: your real contact details -->
+            <ul class="contact-list">
+              <li><svg class="ic"><use href="#i-mail"/></svg><a href="mailto:your.email@example.com">your.email@example.com</a></li>
+              <li><svg class="ic"><use href="#i-pin"/></svg>City, Country</li>
+              <li><svg class="ic"><use href="#i-clock"/></svg>Replies within 1–2 days</li>
+            </ul>
+          </div>
+          <div class="contact-strip">
+            <div class="strip-note"><span>Availability:</span>Rotating day &amp; night shifts</div>
+            <!-- EDIT: your phone number (or delete this link) -->
+            <a class="strip-phone" href="tel:+000000000"><span class="btn-ic"><svg class="ic"><use href="#i-phone"/></svg></span>+00 000 000 000</a>
           </div>
         </div>
-        <div class="hero-photo">
-          <!-- EDIT: replace with your own photo, e.g. src="images/me.jpg" -->
-          <img src="https://github.com/umarreyaz1.png" alt="Photo of Umar Reyaz" />
-        </div>
+
+        <form class="contact-form reveal" id="contact-form">
+          <div class="field">
+            <label for="f-name">Name *</label>
+            <input id="f-name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="f-email">Email *</label>
+            <input id="f-email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field full">
+            <label for="f-reason">Reason for contact *</label>
+            <select id="f-reason" name="reason" required>
+              <option>Job opportunity</option>
+              <option>Collaboration</option>
+              <option>Training &amp; mentoring</option>
+              <option>General enquiry</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-msg">Message *</label>
+            <textarea id="f-msg" name="message" rows="5" placeholder="Write your message..." required></textarea>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn btn-teal">Send Message <span class="btn-ic"><svg class="ic"><use href="#i-arrow"/></svg></span></button>
+            <p class="form-note">Opens your email app with the message ready to send.</p>
+          </div>
+        </form>
       </div>
-    </section>
-
-    <!-- ========== ABOUT ========== -->
-    <section id="about" class="section">
-      <div class="container">
-        <h2 class="section-title">About me</h2>
-        <div class="about-grid">
-          <!-- EDIT: write a short paragraph about yourself -->
-          <p>
-            I'm Umar, someone who enjoys learning new technologies and turning
-            ideas into working projects. I care about writing code that is easy to
-            read and building interfaces that are pleasant to use.
-          </p>
-          <p>
-            When I'm not coding, I'm exploring new tools, working on side projects
-            and improving my skills one project at a time.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== SKILLS ========== -->
-    <section id="skills" class="section alt">
-      <div class="container">
-        <h2 class="section-title">Skills</h2>
-        <!-- EDIT: add or remove skills -->
-        <ul class="skills">
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-          <li>Python</li>
-          <li>Git &amp; GitHub</li>
-          <li>Responsive Design</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ========== PROJECTS ========== -->
-    <section id="projects" class="section">
-      <div class="container">
-        <h2 class="section-title">Projects</h2>
-        <div class="projects">
-          <!-- Copy one <article> block per project -->
-          <article class="card">
-            <h3>Portfolio Website</h3>
-            <p>
-              This site: a responsive personal portfolio built with HTML, CSS and
-              JavaScript, hosted on GitHub Pages.
-            </p>
-            <ul class="tags"><li>HTML</li><li>CSS</li><li>JS</li></ul>
-            <div class="card-links">
-              <a href="https://github.com/umarreyaz1/umarreyaz1.github.io" target="_blank" rel="noopener">Code →</a>
-            </div>
-          </article>
-
-          <!-- EDIT: replace with a real project -->
-          <article class="card">
-            <h3>Project Two</h3>
-            <p>A short description of what this project does and what you learned building it.</p>
-            <ul class="tags"><li>Tech</li><li>Stack</li></ul>
-            <div class="card-links">
-              <a href="https://github.com/umarreyaz1" target="_blank" rel="noopener">Code →</a>
-            </div>
-          </article>
-
-          <!-- EDIT: replace with a real project -->
-          <article class="card">
-            <h3>Project Three</h3>
-            <p>A short description of what this project does and what you learned building it.</p>
-            <ul class="tags"><li>Tech</li><li>Stack</li></ul>
-            <div class="card-links">
-              <a href="https://github.com/umarreyaz1" target="_blank" rel="noopener">Code →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section id="contact" class="section alt">
-      <div class="container contact">
-        <h2 class="section-title">Let's connect</h2>
-        <p class="lead">Have a question, an opportunity, or just want to say hi? My inbox is open.</p>
-        <div class="contact-links">
-          <!-- EDIT: put your real email address here -->
-          <a class="btn btn-primary" href="mailto:your.email@example.com">Email me</a>
-          <a class="btn btn-ghost" href="https://github.com/umarreyaz1" target="_blank" rel="noopener">GitHub</a>
-          <!-- EDIT: add your LinkedIn URL, or delete this line -->
-          <a class="btn btn-ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p>© <span id="year"></span> Umar Reyaz. Built with HTML, CSS &amp; JS.</p>
+      <hr class="rule" />
     </div>
-  </footer>
+  </section>
 
-  <script src="script.js"></script>
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="section section-tight-top">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>FAQ's</span>
+        <h2 class="h-xl">Good to know</h2>
+      </div>
+      <!-- EDIT: questions and answers -->
+      <div class="faq">
+        <details open>
+          <summary>What area of nursing do you specialize in?<span class="faq-ic"></span></summary>
+          <p>Emergency and acute care: triage, trauma, resuscitation and stabilizing critically unwell patients.</p>
+        </details>
+        <details>
+          <summary>Which certifications do you hold?<span class="faq-ic"></span></summary>
+          <p>Add your current certifications here, for example BLS, ACLS, PALS and TNCC, with expiry years if you like.</p>
+        </details>
+        <details>
+          <summary>Are you open to new opportunities?<span class="faq-ic"></span></summary>
+          <p>Yes. I'm happy to hear about roles in emergency, critical care or acute nursing. Use the contact form above to reach me.</p>
+        </details>
+        <details>
+          <summary>Do you mentor students or new nurses?<span class="faq-ic"></span></summary>
+          <p>I enjoy supporting nursing students and newly qualified staff as they build confidence in the emergency department.</p>
+        </details>
+        <details>
+          <summary>Where are you based?<span class="faq-ic"></span></summary>
+          <p>Add your city and country here, and whether you're open to relocating.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section section-aqua">
+    <div class="container">
+      <div class="cta reveal">
+        <svg class="cta-ecg" aria-hidden="true"><use href="#i-ecg"/></svg>
+        <svg class="cta-heart" aria-hidden="true"><use href="#i-heart-pulse"/></svg>
+        <div class="cta-body">
+          <span class="tag tag-dark"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>Let's Connect</span>
+          <h2>Care that shows up when it matters most</h2>
+          <p>Looking for a dependable emergency nurse for your team? I'd love to hear from you.</p>
+          <a href="#contact" class="btn btn-coral">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-mail"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <svg class="doodle f-pill" aria-hidden="true"><use href="#i-pill"/></svg>
+  <svg class="doodle f-clip" aria-hidden="true"><use href="#i-clipboard"/></svg>
+  <svg class="doodle f-kit" aria-hidden="true"><use href="#i-kit"/></svg>
+
+  <div class="footer-bar">
+    <div class="fb-col">
+      <h4>Follow Me</h4>
+      <!-- EDIT: your social profile links -->
+      <div class="socials">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+        <a href="mailto:your.email@example.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <a href="#home" class="brand brand-light"><img src="images/profile.svg" alt="" /><span>Umar Riyaz</span></a>
+    <div class="fb-col fb-right">
+      <h4>Availability</h4>
+      <p>Rotating day &amp; night shifts<br />Messages answered within 1–2 days</p>
+    </div>
+  </div>
+
+  <div class="container footer-main">
+    <div class="fm-cta">
+      <h2>Let's talk.</h2>
+      <p>Emergency nursing with skill, speed and compassion.</p>
+      <a href="#contact" class="btn btn-coral">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-mail"/></svg></span></a>
+    </div>
+    <div class="fm-col">
+      <h4>Quick Links</h4>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="fm-col">
+      <h4>Get in Touch</h4>
+      <a href="mailto:your.email@example.com">your.email@example.com</a>
+      <span>City, Country</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year"></span> Umar Riyaz. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
