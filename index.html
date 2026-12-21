@@ -40,6 +40,10 @@
   <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-ecg" viewBox="0 0 300 120"><path d="M0 70h70l10-22 12 44 16-88 18 104 12-38h40l8-14 8 22 8-8h78"/></symbol>
 </svg>
 
@@ -47,7 +51,7 @@
 <header class="nav-wrap">
   <nav class="nav container" aria-label="Main">
     <a href="#home" class="brand">
-      <img src="images/profile.svg" alt="" />
+      <img class="js-profile-photo" src="images/profile.svg" alt="" />
       <span>Umar Riyaz</span>
     </a>
     <div class="nav-links" id="nav-links">
@@ -55,7 +59,7 @@
       <a href="#about">About Me</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
-      <a href="#faq">FAQ</a>
+      <a href="#gallery">Gallery</a>
       <a href="#contact" class="btn btn-teal nav-cta-mobile">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
     </div>
     <a href="#contact" class="btn btn-teal nav-cta">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-mail"/></svg></span></a>
@@ -77,8 +81,8 @@
       <span class="float-badge fb-coral" aria-hidden="true"><svg class="ic"><use href="#i-heart-pulse"/></svg></span>
 
       <div class="hero-photo">
-        <!-- EDIT: replace with your photo, e.g. images/profile.jpg -->
-        <img src="images/profile.svg" alt="Portrait of Umar Riyaz" />
+        <!-- This photo is set in photos.js (MAIN_PHOTOS.profile) -->
+        <img class="js-profile-photo" src="images/profile.svg" alt="Portrait of Umar Riyaz" />
       </div>
 
       <div class="hero-proof">
@@ -105,8 +109,8 @@
   <section id="about" class="section">
     <div class="container about">
       <div class="about-img reveal">
-        <!-- EDIT: replace with your photo, e.g. images/portrait.jpg -->
-        <img src="images/portrait.svg" alt="Umar Riyaz at work" />
+        <!-- This photo is set in photos.js (MAIN_PHOTOS.about) -->
+        <img class="js-about-photo" src="images/portrait.svg" alt="Umar Riyaz at work" />
       </div>
       <div class="about-body reveal">
         <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>About Me</span>
@@ -230,6 +234,20 @@
           <span class="exp-ic"><svg class="ic"><use href="#i-book"/></svg></span>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <!-- Photos and descriptions are added in photos.js, not here -->
+  <section id="gallery" class="section section-aqua">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-camera"/></svg></span>Gallery</span>
+        <h2 class="h-xl">Moments along the way</h2>
+        <p class="lead">Snapshots from shifts, trainings and the people I work alongside.</p>
+      </div>
+      <div class="gallery" id="gallery-grid"></div>
+      <p class="gallery-hint">Tap a photo to see it larger.</p>
     </div>
   </section>
 
@@ -393,7 +411,7 @@
         <a href="mailto:your.email@example.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
       </div>
     </div>
-    <a href="#home" class="brand brand-light"><img src="images/profile.svg" alt="" /><span>Umar Riyaz</span></a>
+    <a href="#home" class="brand brand-light"><img class="js-profile-photo" src="images/profile.svg" alt="" /><span>Umar Riyaz</span></a>
     <div class="fb-col fb-right">
       <h4>Availability</h4>
       <p>Rotating day &amp; night shifts<br />Messages answered within 1–2 days</p>
@@ -411,6 +429,8 @@
       <a href="#about">About Me</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="fm-col">
@@ -424,6 +444,18 @@
   </div>
 </footer>
 
+<!-- Full-size photo viewer (filled in by script.js) -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-btn lb-close" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+  <button class="lb-btn lb-prev" aria-label="Previous photo"><svg class="ic"><use href="#i-left"/></svg></button>
+  <figure class="lb-figure">
+    <img class="lb-img" src="" alt="" />
+    <figcaption><span class="lb-caption"></span><span class="lb-count"></span></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" aria-label="Next photo"><svg class="ic"><use href="#i-right"/></svg></button>
+</div>
+
+<script src="photos.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
