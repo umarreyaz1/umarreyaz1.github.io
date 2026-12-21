@@ -28,7 +28,7 @@ const MAIN_PHOTOS = {
 // Photos appear on the site in the same order as this list.
 // Delete the three example lines once you've added your own.
 const GALLERY = [
-  { photo: "", caption: "Example: our emergency department team after a busy night shift." },
+  { photo: "sample-photo.jpg", caption: "Sample photo: this is how a real photo and its description will look." },
   { photo: "", caption: "Example: completing advanced life support (ACLS) training." },
   { photo: "", caption: "Example: volunteering at a community health camp." },
 ];
