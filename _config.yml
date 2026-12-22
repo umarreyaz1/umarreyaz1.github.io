@@ -1,0 +1,6 @@
+# GitHub Pages build settings: keep internal files off the public website.
+exclude:
+  - README.md
+  - PHOTO_UPLOAD.md
+  - photos/README.md
+  - uploads

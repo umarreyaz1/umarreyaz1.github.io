@@ -6,12 +6,16 @@ Portfolio website of Umar Riyaz, Emergency Staff Nurse, hosted on GitHub Pages.
 
 ## Adding photos (the easy way)
 
+> **Easiest:** drop photos into `uploads/` and ask Claude to *"follow PHOTO_UPLOAD.md"*. See [PHOTO_UPLOAD.md](PHOTO_UPLOAD.md).
+
+Or do it by hand:
+
 All pictures are controlled by **one file, `photos.js`**. You never need to touch the HTML.
 
 1. **Upload** the photo into the **`photos/`** folder.
 2. **Add one line** to `photos.js`:
    ```js
-   { photo: "night-shift-team.jpg", caption: "Our ED team after a busy night shift." },
+   { photo: "night-shift-team.jpg", group: "North End Hospital (ER)", caption: "Our ED team after a busy night shift." },
    ```
 3. **Commit** the change. The site updates in about a minute.
 
@@ -21,7 +25,7 @@ All pictures are controlled by **one file, `photos.js`**. You never need to touc
 |---|---|
 | `MAIN_PHOTOS.profile` | Round photo at the top of the page (and the logo). Use a square photo. |
 | `MAIN_PHOTOS.about` | Tall photo next to "About Me". Use a portrait photo. |
-| `GALLERY` | The "Moments along the way" photo wall. One line per photo: file name + short description. They appear in the order listed, and visitors can click a photo to see it full-size. |
+| `GALLERY` | The "Moments along the way" photo wall. One line per photo: file name, workplace group, short description. With 2+ groups, filter buttons appear. 9 photos show first, then "Show more photos". Visitors can click a photo to see it full-size. |
 
 Good to know:
 - Use `.jpg`, `.jpeg`, `.png` or `.webp`. iPhone `.HEIC` photos won't display.
@@ -50,6 +54,8 @@ git add . && git commit -m "Add photo" && git push
 | Contact form email | `CONTACT_EMAIL` at the top of `script.js` |
 | Colors | `:root` at the top of `style.css` |
 
-Sections, in order: Hero → About → What I Do → Gallery → Experience & Education → Kind Words → Contact → FAQ → Call to action → Footer.
+Sections, in order: Hero → About → What I Do → Gallery → Experience & Education → Contact → Footer.
+
+Private (never published): `uploads/` (photo inbox) and the CV PDF are git-ignored; `README.md`, `PHOTO_UPLOAD.md` and `_tools/` are excluded from the website by `_config.yml`.
 
 To preview locally, open `index.html` in a browser.

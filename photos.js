@@ -24,9 +24,23 @@ const MAIN_PHOTOS = {
 
 
 // ---------- GALLERY ("Moments along the way" section) ----------
-// One line per photo:  { photo: "file-name.jpg", caption: "A short description." },
-// Photos appear on the site in the same order as this list.
-// Delete the three example lines once you've added your own.
+// One line per photo:
+//   { photo: "file-name.jpg", group: "Workplace", caption: "A short description." },
+// - photo:   the file name inside the photos/ folder
+// - group:   where it was taken. Use EXACTLY one of these names (copy-paste):
+//              "North End Hospital (ER)"
+//              "SDH Sopore (Operation Theatre)"
+//              "SDH Sopore (ICU)"
+//              "SDH Sopore (General Nursing)"
+//              "Maqbool Memorial Hospital"
+//              "COVID-19 Sampling"
+//              "Training & Events"
+//            Once photos have 2 or more different groups, buttons appear to filter by workplace.
+//            group is optional: leave it out and the photo shows only under "All".
+// - caption: what + where + when, e.g. "Preparing the OT for surgery, SDH Sopore, 2024."
+// Photos appear in the same order as this list, so put the best ones first.
+// 9 photos show at first; visitors click "Show more photos" for the rest.
+// Delete the three example lines once you've added your own (PHOTO_UPLOAD.md does this).
 const GALLERY = [
   { photo: "sample-photo.jpg", caption: "Sample photo: this is how a real photo and its description will look." },
   { photo: "", caption: "Example: describe the photo in one short sentence." },

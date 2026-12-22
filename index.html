@@ -101,6 +101,7 @@
     <div class="container hero-copy">
       <p class="hero-kicker">Hi, I'm Umar Riyaz</p>
       <h1 class="hero-title">Emergency Staff Nurse</h1>
+      <a href="#gallery" class="btn btn-coral hero-btn">See my work <span class="btn-ic"><svg class="ic"><use href="#i-camera"/></svg></span></a>
     </div>
   </section>
 
@@ -183,7 +184,11 @@
         <h2 class="h-xl">Moments along the way</h2>
         <p class="lead">Snapshots from shifts, trainings and the people I work alongside.</p>
       </div>
+      <div class="gallery-tabs" id="gallery-tabs" role="group" aria-label="Filter photos by workplace" hidden></div>
       <div class="gallery" id="gallery-grid"></div>
+      <div class="gallery-actions">
+        <button type="button" class="btn" id="gallery-more" hidden><span class="gm-label">Show more photos</span><span class="btn-ic"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+      </div>
       <p class="gallery-hint">Tap a photo to see it larger.</p>
     </div>
   </section>
@@ -313,43 +318,6 @@
     </div>
   </section>
 
-  <!-- ================= KIND WORDS ================= -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>Kind Words</span>
-        <h2 class="h-xl">What colleagues &amp; patients say</h2>
-      </div>
-      <!-- EDIT: replace each placeholder with a real quote, name and role (or delete cards you don't need) -->
-      <div class="quotes">
-        <figure class="q q-aqua reveal">
-          <blockquote>“A quote from a charge nurse or supervisor about how you handle a busy shift.”</blockquote>
-          <figcaption><span class="avatar">S</span><span><strong>Supervisor Name</strong>Charge Nurse, ED</span></figcaption>
-        </figure>
-        <figure class="q q-teal reveal">
-          <blockquote>“A few words from a doctor you've worked alongside during trauma or resus calls.”</blockquote>
-          <figcaption><span class="avatar">D</span><span><strong>Doctor Name</strong>Emergency Physician</span></figcaption>
-        </figure>
-        <figure class="q q-coral reveal">
-          <blockquote>“Feedback from a patient or family member about the care and reassurance you gave.”</blockquote>
-          <figcaption><span class="avatar">P</span><span><strong>Patient Name</strong>Patient</span></figcaption>
-        </figure>
-        <figure class="q q-coral reveal">
-          <blockquote>“A line from a colleague about your teamwork, reliability or mentoring.”</blockquote>
-          <figcaption><span class="avatar">C</span><span><strong>Colleague Name</strong>Staff Nurse</span></figcaption>
-        </figure>
-        <figure class="q q-teal reveal">
-          <blockquote>“Praise from a performance review, award or thank-you card.”</blockquote>
-          <figcaption><span class="avatar">R</span><span><strong>Recognition</strong>Source</span></figcaption>
-        </figure>
-        <figure class="q q-aqua reveal">
-          <blockquote>“Any other short recommendation, for example from LinkedIn.”</blockquote>
-          <figcaption><span class="avatar">N</span><span><strong>Name</strong>Title</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="section">
     <div class="container">
@@ -366,6 +334,7 @@
               <li><svg class="ic"><use href="#i-phone"/></svg><a href="tel:+97472378756">+974 7237 8756</a></li>
               <li><svg class="ic"><use href="#i-shield"/></svg>Holding a valid work visa (QID)</li>
             </ul>
+            <a class="btn btn-coral contact-wa" href="https://wa.me/97472378756" target="_blank" rel="noopener">Chat on WhatsApp <span class="btn-ic"><svg class="ic"><use href="#i-message"/></svg></span></a>
           </div>
           <div class="contact-strip">
             <div class="strip-note"><span>Credentials:</span>Prometric &amp; DataFlow completed</div>
@@ -401,57 +370,10 @@
           </div>
         </form>
       </div>
-      <hr class="rule" />
     </div>
   </section>
 
-  <!-- ================= FAQ ================= -->
-  <section id="faq" class="section section-tight-top">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="tag"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>FAQ's</span>
-        <h2 class="h-xl">Good to know</h2>
-      </div>
-      <div class="faq">
-        <details open>
-          <summary>What area of nursing do you specialize in?<span class="faq-ic"></span></summary>
-          <p>Emergency and trauma care. I currently work as an Emergency Room (ER) nurse at North End Hospital, and I've also worked in the ICU, the operation theatre, OPD and patient wards.</p>
-        </details>
-        <details>
-          <summary>What qualifications and credentials do you have?<span class="faq-ic"></span></summary>
-          <p>I'm a qualified General Nurse (GNM, Green Valley Institute of Paramedical Science). I have completed the Prometric exam and DataFlow verification, and I hold a valid work visa (QID).</p>
-        </details>
-        <details>
-          <summary>Are you open to new opportunities?<span class="faq-ic"></span></summary>
-          <p>Yes. I'm looking to move into a Registered Nurse role and take the next step in my career. Use the contact form above or call me on +974 7237 8756.</p>
-        </details>
-        <details>
-          <summary>Which hospital systems can you use?<span class="faq-ic"></span></summary>
-          <p>Hospital Information Systems (HIS), Electronic Health Records (EMR) and MS Office tools at an advanced level.</p>
-        </details>
-        <details>
-          <summary>Where are you working now?<span class="faq-ic"></span></summary>
-          <p>At North End Hospital in Tapper, Jammu &amp; Kashmir, India, as an Emergency Room nurse since May 2025.</p>
-        </details>
-      </div>
-    </div>
-  </section>
 
-  <!-- ================= CTA ================= -->
-  <section class="section section-aqua">
-    <div class="container">
-      <div class="cta reveal">
-        <svg class="cta-ecg" aria-hidden="true"><use href="#i-ecg"/></svg>
-        <svg class="cta-heart" aria-hidden="true"><use href="#i-heart-pulse"/></svg>
-        <div class="cta-body">
-          <span class="tag tag-dark"><span class="tag-ic"><svg class="ic"><use href="#i-stethoscope"/></svg></span>Let's Connect</span>
-          <h2>Care that shows up when it matters most</h2>
-          <p>I thrive in dynamic, fast-paced environments and I'm eager to join a collaborative team that puts patient well-being first.</p>
-          <a href="#contact" class="btn btn-coral">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-mail"/></svg></span></a>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- ================= FOOTER ================= -->
@@ -462,12 +384,12 @@
 
   <div class="footer-bar">
     <div class="fb-col">
-      <h4>Follow Me</h4>
-      <!-- EDIT: your social profile links -->
+      <h4>Reach Me</h4>
+      <!-- To add LinkedIn later: copy a line below and use your real profile link -->
       <div class="socials">
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
         <a href="mailto:umarreyaz1@gmail.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
+        <a href="https://wa.me/97472378756" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-message"/></svg></a>
+        <a href="tel:+97472378756" aria-label="Phone"><svg class="ic"><use href="#i-phone"/></svg></a>
       </div>
     </div>
     <a href="#home" class="brand brand-light"><img class="js-profile-photo" src="images/profile.svg" alt="" /><span>Umar Riyaz</span></a>
@@ -489,7 +411,6 @@
       <a href="#skills">Skills</a>
       <a href="#gallery">Gallery</a>
       <a href="#experience">Experience</a>
-      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="fm-col">
