@@ -86,7 +86,7 @@ The script rotates the photo upright, resizes it to at most 1600px, saves it as 
 ### Step 5: Update `photos.js`
 - Add one line per photo to the top of `GALLERY`, unless the user asked for a different order:
   `{ photo: "er-night-shift-2025.jpg", group: "North End Hospital (ER)", caption: "Ready for a night shift in the ER, 2025." },`
-- **First real upload only:** remove the three example lines (`sample-photo.jpg` and the two with `photo: ""`), and run `git rm photos/sample-photo.jpg`.
+- **First real upload only:** remove the sample line (`sample-photo.jpg`), and run `git rm photos/sample-photo.jpg`.
 - **Profile photo request:** crop a square from the processed photo with the top of the head 2px below the top edge, face centred, about 600px. Save it as `photos/umar-profile.jpg`.
 - **About photo request:** crop to 4:5 (head to waist) and save it as `photos/umar-portrait.jpg`.
 - **Removing a photo:** delete its line from `GALLERY` and `git rm` its file.

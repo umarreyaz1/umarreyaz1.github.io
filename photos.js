@@ -40,9 +40,7 @@ const MAIN_PHOTOS = {
 // - caption: what + where + when, e.g. "Preparing the OT for surgery, SDH Sopore, 2024."
 // Photos appear in the same order as this list, so put the best ones first.
 // 9 photos show at first; visitors click "Show more photos" for the rest.
-// Delete the three example lines once you've added your own (PHOTO_UPLOAD.md does this).
+// Delete the sample line once you've added your own (PHOTO_UPLOAD.md does this).
 const GALLERY = [
   { photo: "sample-photo.jpg", caption: "Sample photo: this is how a real photo and its description will look." },
-  { photo: "", caption: "Example: describe the photo in one short sentence." },
-  { photo: "", caption: "Example: where it was taken, or who is in it." },
 ];
