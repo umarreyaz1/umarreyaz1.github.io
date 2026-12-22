@@ -133,6 +133,9 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
 .about-img img { width: 100%; height: 100%; object-fit: cover; }
 .about-body .tag { margin-bottom: 20px; }
 .about-body .lead { margin: 26px 0 34px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: -8px 0 30px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats strong { display: block; font-family: var(--font-head); font-weight: 400; font-size: 3rem; line-height: 1; color: var(--coral); margin-bottom: 6px; }
+.stats span { display: block; font-size: .9rem; line-height: 1.35; color: var(--muted); }
 .quote-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 18px 22px; margin-bottom: 70px; }
 .quote-card p { font-family: var(--font-head); text-transform: uppercase; font-size: 1.85rem; line-height: 1.05; }
 .quote-ic { display: grid; place-items: center; flex-shrink: 0; width: 86px; height: 72px; border-radius: 6px; background: var(--aqua); color: var(--coral); }
@@ -178,11 +181,20 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
 .exp-head { position: sticky; top: 120px; }
 .exp-head .tag { margin-bottom: 18px; }
 .exp-list { display: flex; flex-direction: column; gap: 12px; }
-.exp-item { display: grid; grid-template-columns: 1fr 150px; gap: 24px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 10px 10px 30px; transition: border-color .2s; }
+.exp-item { display: grid; grid-template-columns: 1fr 120px; gap: 24px; align-items: start; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 10px 10px 30px; transition: border-color .2s; }
+.exp-item > div { padding: 20px 0 22px; }
 .exp-item:hover { border-color: var(--coral); }
-.exp-item h3 { font-size: 2rem; margin-bottom: 14px; }
-.exp-meta { font-weight: 600; text-transform: uppercase; margin-bottom: 6px; }
-.exp-ic { display: grid; place-items: center; height: 180px; border-radius: 6px; background: var(--slate); color: var(--teal); }
+.exp-item h3 { font-size: 1.85rem; margin-bottom: 10px; }
+.exp-meta { font-weight: 600; text-transform: uppercase; font-size: .93rem; margin-bottom: 2px; }
+.exp-place { font-size: .92rem; color: var(--muted); }
+.exp-points { margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+.exp-points li { position: relative; padding-left: 18px; color: var(--muted); font-size: .97rem; line-height: 1.55; }
+.exp-points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+.exp-badge { display: inline-block; margin-bottom: 12px; padding: 3px 12px; border-radius: 999px; background: var(--coral); color: var(--white); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.exp-lead { margin: 22px 0 34px; max-width: 42ch; }
+.exp-sub { font-size: 1.5rem; color: var(--teal); margin-bottom: 14px; }
+.skills-chips li { background: var(--white); }
+.exp-ic { display: grid; place-items: center; height: 120px; border-radius: 6px; background: var(--slate); color: var(--teal); }
 .exp-ic .ic { width: 50px; height: 50px; stroke-width: 1.5; }
 
 /* ================= QUOTES ================= */
@@ -386,6 +398,9 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
   .fb-coral { top: 120px; left: auto; right: 6%; }
   .hero-proof { flex-direction: column; text-align: center; gap: 10px; }
   .quote-card p { font-size: 1.45rem; }
+  .stats { gap: 10px; }
+  .stats strong { font-size: 2.3rem; }
+  .stats span { font-size: .8rem; }
   .quote-ic { width: 64px; height: 60px; }
   .service { padding: 22px; }
   .service h3 { font-size: 1.7rem; }

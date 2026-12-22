@@ -1,5 +1,5 @@
 // EDIT: the email address the contact form sends to
-const CONTACT_EMAIL = "your.email@example.com";
+const CONTACT_EMAIL = "umarreyaz1@gmail.com";
 
 // (Photos are set in photos.js. Nothing to edit below this line.)
 

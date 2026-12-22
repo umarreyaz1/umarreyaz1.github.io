@@ -1,0 +1,4 @@
+# Keep CVs private: they contain ID/reference numbers. Remove a line here only if you
+# really want that file published on the public website.
+*CV*.pdf
+*cv*.pdf

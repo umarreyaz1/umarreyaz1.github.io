@@ -18,8 +18,8 @@
 // ---------- MAIN PHOTOS ----------
 // Leave a name empty ("") to show the placeholder.
 const MAIN_PHOTOS = {
-  profile: "",   // round photo at the top of the page (square photo, face centered). e.g. "umar.jpg"
-  about:   "",   // tall photo next to "About Me" (portrait photo). e.g. "umar-at-work.jpg"
+  profile: "umar-profile.jpg",   // round photo at the top of the page (square photo, face centered). e.g. "umar.jpg"
+  about:   "umar-portrait.jpg",  // tall photo next to "About Me" (portrait photo). e.g. "umar-at-work.jpg"
 };
 
 
@@ -29,6 +29,6 @@ const MAIN_PHOTOS = {
 // Delete the three example lines once you've added your own.
 const GALLERY = [
   { photo: "sample-photo.jpg", caption: "Sample photo: this is how a real photo and its description will look." },
-  { photo: "", caption: "Example: completing advanced life support (ACLS) training." },
-  { photo: "", caption: "Example: volunteering at a community health camp." },
+  { photo: "", caption: "Example: describe the photo in one short sentence." },
+  { photo: "", caption: "Example: where it was taken, or who is in it." },
 ];
