@@ -153,20 +153,6 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .9rem; font-weight: 500; }
 
-/* ================= APPROACH MOSAIC ================= */
-.mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.tile { aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; text-align: center; padding: 24px; }
-.tile .ic { width: 64px; height: 64px; stroke-width: 1.3; }
-.tile-white { background: var(--white); color: var(--coral); }
-.tile-coral { background: var(--coral); color: var(--white); }
-.tile-teal { background: var(--teal); color: var(--coral); }
-.tile-text { border: 1px solid #d6e2e6; align-content: center; gap: 10px; }
-.tile-text h3 { font-size: 2rem; color: var(--teal); }
-.tile-text p { max-width: 22ch; margin-inline: auto; }
-/* Approach sits on white (the gallery above it is aqua), so swap the light tiles */
-.section-approach { border-bottom: 1px solid var(--line); }
-.section-approach .tile-white { background: var(--aqua); }
-.section-approach .tile-text { background: var(--white); }
 
 /* ================= EXPERIENCE ================= */
 .exp { display: grid; grid-template-columns: 1fr 1.15fr; gap: 80px; align-items: start; }
@@ -371,7 +357,6 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
   .exp-head { position: static; }
   .section-head.split { flex-direction: column; align-items: flex-start; }
   .services { grid-template-columns: repeat(2, 1fr); }
-  .mosaic { grid-template-columns: repeat(2, 1fr); }
   .quotes { grid-template-columns: repeat(2, 1fr); }
   .moment { width: calc((100% - 34px) / 2); }
   .cta { padding: 50px 36px; }
@@ -398,11 +383,6 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
   .service { padding: 20px 18px 22px; }
   .service h3 { font-size: 1.35rem; }
   .service p { font-size: .88rem; }
-  .mosaic { gap: 10px; }
-  .tile { padding: 14px; }
-  .tile .ic { width: 44px; height: 44px; }
-  .tile-text h3 { font-size: 1.35rem; }
-  .tile-text p { font-size: .85rem; }
   .exp-item { grid-template-columns: 1fr; padding: 24px; }
   .exp-ic { display: none; }
   .quotes { grid-template-columns: 1fr; }
