@@ -538,7 +538,8 @@
   <button class="lb-btn lb-next" aria-label="Next photo"><svg class="ic"><use href="#i-right"/></svg></button>
 </div>
 
-<script src="photos.js"></script>
+<!-- photos.js is always loaded fresh, so photo changes show up straight away -->
+<script>document.write('<script src="photos.js?v=' + Date.now() + '"><\/script>');</script>
 <script src="script.js"></script>
 </body>
 </html>
