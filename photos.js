@@ -35,18 +35,25 @@ const MAIN_PHOTOS = {
 //              "Maqbool Memorial Hospital"
 //              "COVID-19 Sampling"
 //              "Training & Events"
-//            Once photos have 2 or more different groups, buttons appear to filter by workplace.
-//            group is optional: leave it out and the photo shows only under "All".
+//            It shows as a small label above the caption. group is optional.
+// - sensitive: optional. Add  sensitive: true,  for graphic photos (open surgery, blood, wounds).
+//            They show blurred behind a warning until the visitor clicks "View photo",
+//            and a "Hide" button blurs them again.
 // - caption: what + where + when, e.g. "Preparing the OT for surgery, SDH Sopore, 2024."
 // Photos appear in the same order as this list, so put the best ones first.
-// 9 photos show at first; visitors click "Show more photos" for the rest.
+// All photos sit in one row; visitors use the arrows to slide through them.
 // Delete the sample line once you've added your own (PHOTO_UPLOAD.md does this).
 const GALLERY = [
-  { photo: "sopore-ot-femur-surgery-2025.jpg", group: "SDH Sopore (Operation Theatre)", caption: "Assisting in orthopedic surgery for a fractured femur, January 2025." },
-  { photo: "sopore-ot-femur-surgery-2-2025.jpg", group: "SDH Sopore (Operation Theatre)", caption: "Another view from the fractured femur surgery, January 2025." },
+  { photo: "neh-farewell-party-2026.jpg", group: "North End Hospital (ER)", caption: "At my farewell party, organised by North End Hospital, May 2026." },
+  { photo: "neh-farewell-nursing-staff-2026.jpg", group: "North End Hospital (ER)", caption: "My last day with the nursing staff of North End Hospital, May 2026." },
+  { photo: "sopore-ot-femur-surgery-2025.jpg", group: "SDH Sopore (Operation Theatre)", sensitive: true, caption: "Assisting in orthopedic surgery for a fractured femur, January 2025." },
+  { photo: "sopore-ot-femur-surgery-2-2025.jpg", group: "SDH Sopore (Operation Theatre)", sensitive: true, caption: "Another view from the fractured femur surgery, January 2025." },
   { photo: "sopore-ot-team-caesarean-2024.jpg", group: "SDH Sopore (Operation Theatre)", caption: "With the OT team after a successful emergency caesarean hysterectomy for severe obstetric haemorrhage, December 2024." },
-  { photo: "sopore-ot-orthopedic-surgery-2024.jpg", group: "SDH Sopore (Operation Theatre)", caption: "Assisting in orthopedic surgery at SDH Sopore, November 2024." },
+  { photo: "sopore-ot-orthopedic-surgery-2024.jpg", group: "SDH Sopore (Operation Theatre)", sensitive: true, caption: "Assisting in orthopedic surgery at SDH Sopore, November 2024." },
   { photo: "sopore-ot-second-assistant-2024.jpg", group: "SDH Sopore (Operation Theatre)", caption: "Assisting as second assistant in the OT, October 2024." },
+  { photo: "sopore-ot-first-day.jpg", group: "SDH Sopore (Operation Theatre)", caption: "My first day as a theatre nurse at SDH Sopore." },
+  { photo: "maqbool-night-shift.jpg", group: "Maqbool Memorial Hospital", caption: "On night shift at Maqbool Memorial Hospital." },
+  { photo: "maqbool-first-day.jpg", group: "Maqbool Memorial Hospital", caption: "My first day at Maqbool Memorial Hospital." },
   { photo: "covid-night-frontline-2020.jpg", group: "COVID-19 Sampling", caption: "On the frontline of the COVID-19 pandemic, serving with dedication through the night, July 2020." },
   { photo: "covid-control-room-2020.jpg", group: "COVID-19 Sampling", caption: "Working with my colleagues in the COVID-19 control room, April 2020." },
 ];

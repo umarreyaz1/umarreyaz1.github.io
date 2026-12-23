@@ -238,7 +238,27 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
 
 /* ================= GALLERY (pinned photo cards) ================= */
 .section-head .lead { margin-top: 18px; }
-.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 46px 34px; padding-top: 14px; }
+/* one-row carousel: cards slide sideways, arrows page through them */
+.carousel { position: relative; }
+.gallery {
+  display: flex; gap: 34px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 14px; scroll-behavior: smooth;
+  padding: 34px 14px 44px; scrollbar-width: none;
+}
+.gallery::-webkit-scrollbar { display: none; }
+.gallery:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 8px; }
+.gallery > .moment { flex: 0 0 auto; scroll-snap-align: start; }
+.gallery > .moment:first-child { margin-left: auto; }   /* centred when they all fit, scrollable when not */
+.gallery > .moment:last-child { margin-right: auto; }
+.car-btn { position: absolute; top: 50%; z-index: 3; transform: translateY(-50%); box-shadow: 0 8px 22px rgba(3,70,100,.18); }
+.car-btn:hover { transform: translateY(-50%) scale(1.06); }
+.car-btn:disabled { opacity: .35; cursor: default; }
+.car-btn:disabled:hover { background: var(--white); color: var(--teal); transform: translateY(-50%); }
+.car-btn[hidden] { display: none; }
+.car-prev { left: 4px; }
+.car-next { right: 4px; }
+@media (min-width: 1200px) { .car-prev { left: -62px; } .car-next { right: -62px; } }
+#gallery-count:not(:empty)::after { content: "·"; margin: 0 8px; }
 .moment {
   position: relative; width: calc((100% - 68px) / 3);
   background: var(--white); border-radius: 4px; padding: 12px 12px 18px;
@@ -255,19 +275,42 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
 .moment:hover { transform: rotate(0deg) translateY(-6px); box-shadow: 0 20px 40px rgba(3,70,100,.16); }
 .moment-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .moment-open:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
-.moment img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; background: var(--aqua); }
+.moment img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; border-radius: 2px; background: var(--aqua); }
+/* Sensitive photos (sensitive: true in photos.js): blurred behind a warning until the visitor chooses to view */
+.moment-media { position: relative; overflow: hidden; border-radius: 2px; }
+.moment-media .moment-open:focus-visible { outline-offset: -3px; }
+.moment-open:disabled { cursor: default; }
+.moment-open img { transition: filter .3s ease, transform .3s ease; }
+.moment.is-sensitive:not(.revealed) .moment-open img,
+.lb-media.veiled .lb-img { filter: blur(22px) brightness(.8); transform: scale(1.12); }
+.veil {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 16px; text-align: center; line-height: 1.4; color: var(--white);
+  background: rgba(3,70,100,.45);
+}
+.moment.revealed .veil, .lb-media:not(.veiled) .veil { display: none; }
+.veil > .ic { width: 30px; height: 30px; margin-bottom: 2px; }
+.veil strong { font-family: var(--font-head); font-weight: 400; font-size: 1.3rem; letter-spacing: .03em; text-transform: uppercase; }
+.veil span { font-size: .88rem; max-width: 30ch; opacity: .95; }
+.veil-btn, .hide-btn {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer; border: 0; border-radius: 999px;
+  font: 600 .88rem var(--font-body); transition: background .2s, color .2s;
+}
+.veil-btn { margin-top: 10px; padding: 9px 18px; background: var(--coral); color: var(--white); }
+.veil-btn:hover, .veil-btn:focus-visible { background: var(--white); color: var(--teal); }
+.veil-btn .ic, .hide-btn .ic { width: 17px; height: 17px; }
+.hide-btn { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 6px 12px; background: rgba(3,70,100,.82); color: var(--white); }
+.hide-btn:hover, .hide-btn:focus-visible { background: var(--coral); }
+.moment .hide-btn { display: none; }
+.moment.revealed .hide-btn { display: inline-flex; }
+.hide-btn[hidden] { display: none; }
+.lb-media { position: relative; max-width: 100%; overflow: hidden; border-radius: 6px; line-height: 0; }
+.lb-media .lb-img { display: block; border-radius: 0; }
+.lb-media .veil strong { font-size: 1.7rem; }
 .moment figcaption { margin-top: 14px; font-size: .95rem; line-height: 1.5; color: var(--muted); }
-.gallery-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -20px 0 46px; }
-.gallery-tabs[hidden] { display: none; }
-.gallery-tab { cursor: pointer; border: 1px solid var(--line); background: var(--white); color: var(--teal); border-radius: 999px; padding: 9px 18px; font: 500 .95rem var(--font-body); transition: background .2s, color .2s, border-color .2s; }
-.gallery-tab:hover { border-color: var(--coral); }
-.gallery-tab[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--white); }
-.gallery-tab .count { opacity: .6; margin-left: 6px; font-size: .85em; }
-.moment[hidden] { display: none; }
 .moment-group { display: block; margin-bottom: 4px; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--coral); }
-.gallery-actions { display: flex; justify-content: center; margin-top: 50px; }
-.gallery-actions .btn[hidden] { display: none; }
-.gallery-hint { text-align: center; margin-top: 28px; font-size: .9rem; color: var(--muted); }
+.gallery-hint { text-align: center; margin-top: 6px; font-size: .9rem; color: var(--muted); }
 
 /* gallery cards keep their tilt while fading in */
 .js .moment.reveal { transform: translateY(28px) rotate(var(--tilt, 0deg)); }
@@ -370,7 +413,7 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .gallery { scroll-behavior: auto; }
   .float-badge { animation: none; }
   .js .moment.reveal { transform: rotate(var(--tilt, 0deg)); }
   .js .reveal { opacity: 1; transform: none; transition: none; }

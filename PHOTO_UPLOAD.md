@@ -22,7 +22,7 @@ This file has two parts:
 | IMG_1180.jpg | COVID-19 Sampling              |                                                  |
 ```
 
-**Group** must be one of these names. Each one becomes a filter button on the gallery:
+**Group** must be one of these names. It shows as a small label above the caption:
 
 | Group name | Use for |
 |---|---|
@@ -66,6 +66,7 @@ Open each photo with the Read tool and view it. Publishing distributes it, so ne
 If the problem is near an edge and a crop would remove it, propose the crop and wait for the user's OK. Otherwise skip the photo and explain why in the report.
 
 Also check:
+- **Graphic but allowed:** surgery in progress, open wounds or blood (with no patient identifiable). Publish these with `sensitive: true,` in their `GALLERY` line, so they show blurred behind a "Sensitive content" warning with **View photo** and **Hide** buttons. Mention which ones you flagged in the report.
 - **Orientation:** landscape works best, because gallery cards crop to 4:3. Mention any portrait photos (they're still OK, they just show cropped).
 - **Duplicates:** compare against photos already in `photos/` and flag near-identical shots.
 
@@ -100,7 +101,7 @@ google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --forc
   --enable-logging=stderr --v=0 --screenshot=<scratchpad>/check.png "file://$PWD/index.html" 2>&1 | grep CONSOLE
 ```
 - There must be no `Photo not found` warnings in the console output.
-- The new photos must appear with their group label and caption. With 2 or more groups, the filter buttons show up.
+- The new photos must appear in the one-row carousel with their group label and caption. With more photos than fit in one view, the arrows show up and the counter reads e.g. "1–3 of 7".
 
 ### Step 7: Publish
 ```bash

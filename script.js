@@ -37,19 +37,50 @@ document.querySelectorAll(".js-profile-photo").forEach((img) => setPhoto(img, ma
 document.querySelectorAll(".js-about-photo").forEach((img) => setPhoto(img, mainPhotos.about, PLACEHOLDERS.about));
 
 // ---------- Gallery ----------
-// Each photo can have a "group" (workplace). With 2+ groups, buttons appear to filter by group.
-// Only PAGE_SIZE photos show at first; "Show more photos" reveals the next batch.
-const PAGE_SIZE = 9;
+// Each photo can have a "group" (workplace), shown as a small label above its caption.
 const gallerySection = document.getElementById("gallery");
 const galleryGrid = document.getElementById("gallery-grid");
-const galleryTabs = document.getElementById("gallery-tabs");
-const galleryMore = document.getElementById("gallery-more");
 const tilts = [-2, 1.5, -1, 2, -1.5, 1];
 const text = (v) => (typeof v === "string" ? v.trim() : "");
 
 const galleryItems = galleryList
   .filter((item) => item && typeof item === "object")
-  .map((item, i) => ({ photo: item.photo, caption: text(item.caption), group: text(item.group), index: i }));
+  .map((item, i) => ({ photo: item.photo, caption: text(item.caption), group: text(item.group), sensitive: item.sensitive === true, index: i }));
+
+// Photos marked  sensitive: true  in photos.js (e.g. surgery) start blurred behind a warning.
+// Visitors click "View photo" to see one, and "Hide" to blur it again (card and viewer stay in sync).
+const revealed = new Set();
+function makeVeil(onShow) {
+  const veil = document.createElement("div");
+  veil.className = "veil";
+  veil.innerHTML =
+    '<svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg>' +
+    "<strong>Sensitive content</strong>" +
+    "<span>This photo may show graphic medical content. Viewer discretion is advised.</span>";
+  const show = document.createElement("button");
+  show.type = "button";
+  show.className = "veil-btn";
+  show.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>View photo';
+  show.addEventListener("click", onShow);
+  veil.appendChild(show);
+  return veil;
+}
+function makeHideBtn(onHide) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "hide-btn";
+  b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg>Hide';
+  b.addEventListener("click", onHide);
+  return b;
+}
+function setRevealed(item, on) {
+  if (on) revealed.add(item.index);
+  else revealed.delete(item.index);
+  const card = cards[item.index];
+  card.classList.toggle("revealed", on);
+  card.querySelector(".moment-open").disabled = !on;
+  if (!lightbox.hidden && lbList[lbIndex] === item) updateLbVeil(item);
+}
 
 const cards = galleryItems.map((item, i) => {
   const card = document.createElement("figure");
@@ -67,7 +98,16 @@ const cards = galleryItems.map((item, i) => {
   setPhoto(img, item.photo, PLACEHOLDERS.gallery);
   open.appendChild(img);
   open.addEventListener("click", () => openLightbox(item));
-  card.appendChild(open);
+  const media = document.createElement("div");
+  media.className = "moment-media";
+  media.appendChild(open);
+  if (item.sensitive) {
+    card.classList.add("is-sensitive");
+    open.disabled = true;
+    const veil = makeVeil(() => { setRevealed(item, true); open.focus(); });
+    media.append(veil, makeHideBtn(() => { setRevealed(item, false); veil.querySelector(".veil-btn").focus(); }));
+  }
+  card.appendChild(media);
 
   if (item.caption || item.group) {
     const figcaption = document.createElement("figcaption");
@@ -84,50 +124,41 @@ const cards = galleryItems.map((item, i) => {
   return card;
 });
 
-let activeGroup = "";          // "" means "All"
-let shownCount = PAGE_SIZE;
-const currentList = () => (activeGroup ? galleryItems.filter((it) => it.group === activeGroup) : galleryItems);
-
-function renderGallery() {
-  const list = currentList();
-  cards.forEach((card) => (card.hidden = true));
-  list.forEach((it, k) => (cards[it.index].hidden = k >= shownCount));
-  const remaining = list.length - shownCount;
-  galleryMore.hidden = remaining <= 0;
-  galleryMore.querySelector(".gm-label").textContent = `Show more photos (${remaining})`;
+// Carousel: one row of cards; the arrows slide one "page" (the cards in view) at a time.
+const carPrev = document.querySelector(".car-prev");
+const carNext = document.querySelector(".car-next");
+const galleryCount = document.getElementById("gallery-count");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function carouselMetrics() {
+  const cs = getComputedStyle(galleryGrid);
+  const gap = parseFloat(cs.columnGap) || 0;
+  const inner = galleryGrid.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const step = cards.length ? cards[0].offsetWidth + gap : inner;
+  const perView = Math.max(1, Math.round((inner + gap) / step));
+  return { step, perView };
 }
-
-// Group buttons (only when there are at least two different groups)
-const groups = [...new Set(galleryItems.map((it) => it.group).filter(Boolean))];
-if (groups.length >= 2) {
-  const makeTab = (label, value, count) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "gallery-tab";
-    b.setAttribute("aria-pressed", String(value === activeGroup));
-    b.append(label);
-    const c = document.createElement("span");
-    c.className = "count";
-    c.textContent = count;
-    b.appendChild(c);
-    b.addEventListener("click", () => {
-      activeGroup = value;
-      shownCount = PAGE_SIZE;
-      galleryTabs.querySelectorAll(".gallery-tab").forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
-      renderGallery();
-    });
-    galleryTabs.appendChild(b);
-  };
-  makeTab("All", "", galleryItems.length);
-  groups.forEach((g) => makeTab(g, g, galleryItems.filter((it) => it.group === g).length));
-  galleryTabs.hidden = false;
+function updateCarousel() {
+  const n = cards.length;
+  const { step, perView } = carouselMetrics();
+  const max = galleryGrid.scrollWidth - galleryGrid.clientWidth;
+  const all = n <= perView || max <= 2;
+  carPrev.hidden = carNext.hidden = all;
+  const first = Math.min(Math.round(galleryGrid.scrollLeft / step), Math.max(0, n - perView));
+  const last = Math.min(n, first + perView);
+  carPrev.disabled = galleryGrid.scrollLeft <= 2;
+  carNext.disabled = last >= n || galleryGrid.scrollLeft >= max - 2;
+  galleryCount.textContent = all ? "" : first + 1 === last ? `${last} of ${n}` : `${first + 1}–${last} of ${n}`;
 }
-
-galleryMore.addEventListener("click", () => {
-  shownCount += PAGE_SIZE;
-  renderGallery();
-});
-renderGallery();
+function slide(dir) {
+  const { step, perView } = carouselMetrics();
+  galleryGrid.scrollBy({ left: dir * step * perView, behavior: reduceMotion ? "instant" : "smooth" });
+}
+carPrev.addEventListener("click", () => slide(-1));
+carNext.addEventListener("click", () => slide(1));
+galleryGrid.addEventListener("scroll", updateCarousel, { passive: true });
+window.addEventListener("resize", updateCarousel);
+window.addEventListener("load", updateCarousel);
+updateCarousel();
 
 // Hide the whole section (and links to it) if the gallery list is empty
 if (galleryItems.length === 0) {
@@ -136,7 +167,7 @@ if (galleryItems.length === 0) {
 }
 
 // ---------- Lightbox (full-size photo viewer) ----------
-// Arrows move through the photos of the currently selected group.
+// Arrows move through all the photos.
 const lightbox = document.getElementById("lightbox");
 const lbImg = lightbox.querySelector(".lb-img");
 const lbCaption = lightbox.querySelector(".lb-caption");
@@ -145,6 +176,15 @@ const lbPrev = lightbox.querySelector(".lb-prev");
 const lbNext = lightbox.querySelector(".lb-next");
 let lbList = [];
 let lbIndex = 0;
+const lbMedia = lightbox.querySelector(".lb-media");
+const lbVeil = makeVeil(() => { setRevealed(lbList[lbIndex], true); lbHide.focus(); });
+const lbHide = makeHideBtn(() => { setRevealed(lbList[lbIndex], false); lbVeil.querySelector(".veil-btn").focus(); });
+lbMedia.append(lbVeil, lbHide);
+function updateLbVeil(item) {
+  const veiled = item.sensitive && !revealed.has(item.index);
+  lbMedia.classList.toggle("veiled", veiled);
+  lbHide.hidden = !item.sensitive || veiled;
+}
 let lastFocus = null;
 
 function showLightbox(i) {
@@ -155,10 +195,11 @@ function showLightbox(i) {
   lbImg.alt = item.caption;
   lbCaption.textContent = item.group && item.caption ? `${item.group}: ${item.caption}` : item.group || item.caption;
   lbCount.textContent = lbList.length > 1 ? `${lbIndex + 1} / ${lbList.length}` : "";
+  updateLbVeil(item);
 }
 function openLightbox(item) {
   lastFocus = document.activeElement;
-  lbList = currentList();
+  lbList = galleryItems;
   showLightbox(lbList.indexOf(item));
   lbPrev.hidden = lbNext.hidden = lbList.length < 2;
   lightbox.hidden = false;

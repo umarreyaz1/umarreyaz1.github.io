@@ -25,7 +25,7 @@ All pictures are controlled by **one file, `photos.js`**. You never need to touc
 |---|---|
 | `MAIN_PHOTOS.profile` | Round photo at the top of the page (and the logo). Use a square photo. |
 | `MAIN_PHOTOS.about` | Tall photo next to "About Me". Use a portrait photo. |
-| `GALLERY` | The "Moments along the way" photo wall. One line per photo: file name, workplace group, short description. With 2+ groups, filter buttons appear. 9 photos show first, then "Show more photos". Visitors can click a photo to see it full-size. |
+| `GALLERY` | The "Moments along the way" photo wall. One line per photo: file name, workplace group, short description. All photos sit in one row and visitors slide through them with the arrows. Visitors can click a photo to see it full-size. |
 
 Good to know:
 - Use `.jpg`, `.jpeg`, `.png` or `.webp`. iPhone `.HEIC` photos won't display.
