@@ -46,6 +46,20 @@ cp ~/Pictures/my-photo.jpg photos/
 git add . && git commit -m "Add photo" && git push
 ```
 
+## Blog
+
+The blog lives at https://umarreyaz1.github.io/blog/. Each post is one Markdown file in `_posts/`, named `YYYY-MM-DD-title.md`. GitHub Pages turns it into a page automatically and lists it on the blog, newest first.
+
+> **Easiest:** send Claude the post (and any photos in `uploads/`) and ask it to *"follow BLOG_POST.md"*. See [BLOG_POST.md](BLOG_POST.md), which also has the file template.
+
+| What | Where |
+|---|---|
+| Posts | `_posts/` |
+| Blog page (the list of posts) | `blog/index.html` |
+| Page layouts | `_layouts/default.html`, `_layouts/post.html` |
+| Nav, footer and icons for blog pages | `_includes/`: copies of the ones in `index.html`. If you change the nav or footer in `index.html`, change these too. |
+| Blog styles and script | `blog.css`, `blog.js` |
+
 ## Editing text
 
 | What | Where |
@@ -54,8 +68,8 @@ git add . && git commit -m "Add photo" && git push
 | Contact form email | `CONTACT_EMAIL` at the top of `script.js` |
 | Colors | `:root` at the top of `style.css` |
 
-Sections, in order: Hero → About → What I Do → Gallery → Experience & Education → Contact → Footer.
+Home page sections, in order: Hero → About → What I Do → Gallery → Experience & Education → Contact → Footer. The nav also links to the Blog page.
 
-Private (never published): `uploads/` (photo inbox) and the CV PDF are git-ignored; `README.md`, `PHOTO_UPLOAD.md` and `_tools/` are excluded from the website by `_config.yml`.
+Private (never published): `uploads/` (photo inbox) and the CV PDF are git-ignored; `README.md`, `PHOTO_UPLOAD.md`, `BLOG_POST.md` and `_tools/` are excluded from the website by `_config.yml`.
 
-To preview locally, open `index.html` in a browser.
+To preview the home page locally, open `index.html` in a browser. The blog needs a Jekyll build to preview (see BLOG_POST.md, Step 6).

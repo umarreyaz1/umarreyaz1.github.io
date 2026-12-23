@@ -1,0 +1,47 @@
+<!-- Same footer as index.html, with links back to the home page (keep both in step) -->
+<footer class="footer">
+  <svg class="doodle f-pill" aria-hidden="true"><use href="#i-pill"/></svg>
+  <svg class="doodle f-clip" aria-hidden="true"><use href="#i-clipboard"/></svg>
+  <svg class="doodle f-kit" aria-hidden="true"><use href="#i-kit"/></svg>
+
+  <div class="footer-bar">
+    <div class="fb-col">
+      <h4>Reach Me</h4>
+      <!-- To add LinkedIn later: copy a line below and use your real profile link -->
+      <div class="socials">
+        <a href="mailto:umarreyaz1@gmail.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
+        <a href="tel:+97472378756" aria-label="Phone"><svg class="ic"><use href="#i-phone"/></svg></a>
+      </div>
+    </div>
+    <a href="{{ '/' | relative_url }}" class="brand brand-light"><img src="{{ '/photos/umar-profile.jpg' | relative_url }}" alt="" /><span>Umar Riyaz</span></a>
+    <div class="fb-col fb-right">
+      <h4>Credentials</h4>
+      <p>Prometric &amp; DataFlow completed<br />Holding a valid work visa (QID)</p>
+    </div>
+  </div>
+
+  <div class="container footer-main">
+    <div class="fm-cta">
+      <h2>Let's talk.</h2>
+      <p>Emergency nursing with skill, speed and compassion.</p>
+      <a href="{{ '/' | relative_url }}#contact" class="btn btn-coral">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-mail"/></svg></span></a>
+    </div>
+    <div class="fm-col">
+      <h4>Quick Links</h4>
+      <a href="{{ '/' | relative_url }}#about">About Me</a>
+      <a href="{{ '/' | relative_url }}#skills">Skills</a>
+      <a href="{{ '/' | relative_url }}#gallery">Gallery</a>
+      <a href="{{ '/' | relative_url }}#experience">Experience</a>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a href="{{ '/' | relative_url }}#contact">Contact</a>
+    </div>
+    <div class="fm-col">
+      <h4>Get in Touch</h4>
+      <a href="mailto:umarreyaz1@gmail.com">umarreyaz1@gmail.com</a>
+      <a href="tel:+97472378756">+974 7237 8756</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year"></span> Umar Riyaz. All rights reserved.</p>
+  </div>
+</footer>

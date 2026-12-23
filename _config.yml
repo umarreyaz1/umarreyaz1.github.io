@@ -1,6 +1,25 @@
-# GitHub Pages build settings: keep internal files off the public website.
+# GitHub Pages build settings.
+title: Umar Riyaz
+description: Umar Riyaz, Registered General Nurse with 4+ years in emergency, trauma, ICU and operation theatre nursing.
+
+# Blog: posts are Markdown files in _posts/ (see BLOG_POST.md).
+# Each post gets an address like /blog/my-first-week-in-the-er/
+permalink: /blog/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Keep internal files off the public website.
 exclude:
   - README.md
   - PHOTO_UPLOAD.md
+  - BLOG_POST.md
   - photos/README.md
   - uploads
+  - "*.pdf"

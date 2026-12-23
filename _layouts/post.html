@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign minutes = content | number_of_words | divided_by: 200 | plus: 1 %}
+<article class="post">
+  <header class="page-hero post-hero{% if page.cover %} has-cover{% endif %}">
+    <svg class="page-hero-ecg" aria-hidden="true"><use href="#i-ecg"/></svg>
+    <div class="container post-narrow">
+      <a class="post-back" href="{{ '/blog/' | relative_url }}"><svg class="ic"><use href="#i-left"/></svg>All posts</a>
+      <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> · {{ minutes }} min read</p>
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="page-lead">{{ page.description }}</p>{% endif %}
+    </div>
+  </header>
+
+  {% if page.cover %}
+  <div class="container post-narrow post-cover-wrap">
+    <img class="post-cover-img" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}" />
+  </div>
+  {% endif %}
+
+  <div class="container post-narrow prose{% unless page.cover %} prose-no-cover{% endunless %}">
+    {{ content }}
+  </div>
+
+  <footer class="container post-narrow post-end">
+    <div class="post-author">
+      <img src="{{ '/photos/umar-profile.jpg' | relative_url }}" alt="" />
+      <div>
+        <strong>Umar Riyaz</strong>
+        <span>Registered General Nurse · Emergency, ICU &amp; Operation Theatre</span>
+      </div>
+    </div>
+
+    {% if page.previous or page.next %}
+    <nav class="post-pager" aria-label="More posts">
+      {% if page.previous %}
+      <a class="post-pager-link" href="{{ page.previous.url | relative_url }}"><span><svg class="ic"><use href="#i-left"/></svg>Older post</span>{{ page.previous.title }}</a>
+      {% endif %}
+      {% if page.next %}
+      <a class="post-pager-link post-pager-next" href="{{ page.next.url | relative_url }}"><span>Newer post<svg class="ic"><use href="#i-right"/></svg></span>{{ page.next.title }}</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    <div class="post-actions">
+      <a href="{{ '/blog/' | relative_url }}" class="btn">All posts <span class="btn-ic"><svg class="ic"><use href="#i-book"/></svg></span></a>
+      <a href="{{ '/' | relative_url }}#contact" class="btn btn-coral">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-mail"/></svg></span></a>
+    </div>
+  </footer>
+</article>

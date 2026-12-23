@@ -1,0 +1,49 @@
+---
+layout: default
+title: Blog
+description: Stories, lessons and reflections from emergency, ICU and operation theatre nursing.
+---
+<!-- The blog page. Posts are listed automatically from the _posts folder (newest first).
+     To add a post, see BLOG_POST.md. Nothing here needs editing. -->
+<section class="page-hero">
+  <svg class="page-hero-ecg" aria-hidden="true"><use href="#i-ecg"/></svg>
+  <div class="container page-hero-inner">
+    <span class="tag tag-dark"><span class="tag-ic"><svg class="ic"><use href="#i-book"/></svg></span>Blog</span>
+    <h1 class="page-title">Notes from the ward</h1>
+    <p class="page-lead">Stories, lessons and reflections from my years in emergency, ICU and operation theatre nursing.</p>
+  </div>
+</section>
+
+<section class="section blog-list">
+  <div class="container">
+    {% if site.posts.size > 0 %}
+    <div class="post-grid">
+      {% for post in site.posts %}
+      {% assign minutes = post.content | number_of_words | divided_by: 200 | plus: 1 %}
+      <article class="post-card reveal">
+        <a class="post-card-link" href="{{ post.url | relative_url }}">
+          {% if post.cover %}
+          <img class="post-card-cover" src="{{ post.cover | relative_url }}" alt="{{ post.cover_alt | escape }}" loading="lazy" />
+          {% else %}
+          <span class="post-card-cover post-card-blank" aria-hidden="true"><svg class="ic"><use href="#i-heart-pulse"/></svg></span>
+          {% endif %}
+          <span class="post-card-body">
+            <span class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time> · {{ minutes }} min read</span>
+            <span class="post-card-title">{{ post.title }}</span>
+            <span class="post-card-excerpt">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 30 }}</span>
+            <span class="post-card-more">Read post <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="blog-empty">
+      <span class="blog-empty-ic"><svg class="ic"><use href="#i-book"/></svg></span>
+      <h2>The first post is on its way</h2>
+      <p>Check back soon for stories from the ward.</p>
+      <a href="{{ '/' | relative_url }}" class="btn">Back to home <span class="btn-ic"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    </div>
+    {% endif %}
+  </div>
+</section>

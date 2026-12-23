@@ -1,0 +1,20 @@
+<!-- Same nav as index.html, with links back to the home page (keep both in step) -->
+<header class="nav-wrap">
+  <nav class="nav container" aria-label="Main">
+    <a href="{{ '/' | relative_url }}" class="brand">
+      <img src="{{ '/photos/umar-profile.jpg' | relative_url }}" alt="" />
+      <span>Umar Riyaz</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/' | relative_url }}#about">About Me</a>
+      <a href="{{ '/' | relative_url }}#skills">Skills</a>
+      <a href="{{ '/' | relative_url }}#gallery">Gallery</a>
+      <a href="{{ '/' | relative_url }}#experience">Experience</a>
+      <a href="{{ '/blog/' | relative_url }}" aria-current="page">Blog</a>
+      <a href="{{ '/' | relative_url }}#contact" class="btn btn-teal nav-cta-mobile">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <a href="{{ '/' | relative_url }}#contact" class="btn btn-teal nav-cta">Get in Touch <span class="btn-ic"><svg class="ic"><use href="#i-mail"/></svg></span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  </nav>
+</header>
