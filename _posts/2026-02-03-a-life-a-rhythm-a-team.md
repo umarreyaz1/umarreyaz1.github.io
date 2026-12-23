@@ -1,11 +1,11 @@
 ---
 title: "A Life. A Rhythm. A Team."
-date: 2026-12-23
+date: 2026-02-03
 description: "A routine cardiology visit turned critical at a heart rate of 180. How calm teamwork and a modified Valsalva maneuver restored the rhythm."
 tags: [LeadershipInMedicine, Teamwork, Cardiology, EmergencyCare, HealthcareProfessionals, PatientCare, PSVT]
 ---
 
-Today, what began as a routine cardiology visit quickly turned critical. During vitals assessment, we identified a heart rate of 180 beats per minute. An ECG confirmed **Paroxysmal Supraventricular Tachycardia (PSVT)**.
+Today, 3 February 2026, what began as a routine cardiology visit quickly turned critical. During vitals assessment, we identified a heart rate of 180 beats per minute. An ECG confirmed **Paroxysmal Supraventricular Tachycardia (PSVT)**.
 
 In moments like these, no one works alone.
 
