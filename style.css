@@ -81,6 +81,7 @@ h1, h2, h3, h4, .h-xl { font-family: var(--font-head); font-weight: 400; text-tr
 .nav-links { display: flex; align-items: center; gap: 34px; }
 .nav-links a { font-weight: 500; color: var(--teal); transition: color .2s; }
 .nav-links a:not(.btn):hover { color: var(--coral); }
+.nav-links a.btn-teal { color: var(--white); }   /* "Get in Touch" in the phone menu */
 .nav-cta-mobile { display: none !important; }
 .burger { display: none; background: none; border: 0; cursor: pointer; padding: 10px 14px; }
 .burger span { display: block; width: 22px; height: 2px; background: var(--teal); margin: 5px 0; border-radius: 2px; transition: transform .25s, opacity .25s; }
