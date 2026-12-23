@@ -91,6 +91,8 @@
 
 /* author, older/newer links, buttons */
 .post-end { padding: 40px 0 110px; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.post-tags li { padding: 5px 12px; border-radius: 999px; background: var(--aqua); font-size: .85rem; font-weight: 600; color: var(--teal); }
 .post-author { display: flex; align-items: center; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .post-author img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--coral); }
 .post-author strong { display: block; font-family: var(--font-head); font-weight: 400; font-size: 1.35rem; text-transform: uppercase; color: var(--teal); }

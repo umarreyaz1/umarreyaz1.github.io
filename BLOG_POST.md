@@ -74,6 +74,7 @@ date: 2026-12-23
 description: "One or two sentences shown on the blog page."
 cover: /photos/blog-my-first-week-in-the-er-1.jpg
 cover_alt: "Short description of the cover photo"
+tags: [Teamwork, EmergencyCare]
 ---
 
 First paragraph...
@@ -83,6 +84,8 @@ First paragraph...
 More text...
 ```
 - Leave out `cover` and `cover_alt` if there's no cover photo. The card then shows a plain teal tile.
+- `tags` is optional: hashtags from the user's text go here, without the `#`. They show as small tags at the end of the post. Remove the hashtag line from the text itself.
+- A single line break inside a paragraph is kept as a line break (`hard_wrap` in `_config.yml`), so short lines like a poem stay as written. Leave a blank line between paragraphs.
 - Put the title in double quotes. If the title itself contains `"`, use `\"`.
 - **First real post only:** delete the sample post: `git rm _posts/2026-12-23-sample-post.md`.
 - **Editing a post:** change its file. Renaming the file changes the post's address, so avoid that.

@@ -24,6 +24,12 @@ layout: default
   </div>
 
   <footer class="container post-narrow post-end">
+    {% if page.tags.size > 0 %}
+    <ul class="post-tags" aria-label="Tags">
+      {% for tag in page.tags %}<li>#{{ tag }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+
     <div class="post-author">
       <img src="{{ '/photos/umar-profile.jpg' | relative_url }}" alt="" />
       <div>

@@ -14,6 +14,7 @@ defaults:
 markdown: kramdown
 kramdown:
   input: GFM
+  hard_wrap: true   # a single line break in a post stays a line break
 
 # Keep internal files off the public website.
 exclude:
