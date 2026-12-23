@@ -42,5 +42,11 @@ const MAIN_PHOTOS = {
 // 9 photos show at first; visitors click "Show more photos" for the rest.
 // Delete the sample line once you've added your own (PHOTO_UPLOAD.md does this).
 const GALLERY = [
-  { photo: "sample-photo.jpg", caption: "Sample photo: this is how a real photo and its description will look." },
+  { photo: "sopore-ot-femur-surgery-2025.jpg", group: "SDH Sopore (Operation Theatre)", caption: "Assisting in orthopedic surgery for a fractured femur, January 2025." },
+  { photo: "sopore-ot-femur-surgery-2-2025.jpg", group: "SDH Sopore (Operation Theatre)", caption: "Another view from the fractured femur surgery, January 2025." },
+  { photo: "sopore-ot-team-caesarean-2024.jpg", group: "SDH Sopore (Operation Theatre)", caption: "With the OT team after a successful emergency caesarean hysterectomy for severe obstetric haemorrhage, December 2024." },
+  { photo: "sopore-ot-orthopedic-surgery-2024.jpg", group: "SDH Sopore (Operation Theatre)", caption: "Assisting in orthopedic surgery at SDH Sopore, November 2024." },
+  { photo: "sopore-ot-second-assistant-2024.jpg", group: "SDH Sopore (Operation Theatre)", caption: "Assisting as second assistant in the OT, October 2024." },
+  { photo: "covid-night-frontline-2020.jpg", group: "COVID-19 Sampling", caption: "On the frontline of the COVID-19 pandemic, serving with dedication through the night, July 2020." },
+  { photo: "covid-control-room-2020.jpg", group: "COVID-19 Sampling", caption: "Working with my colleagues in the COVID-19 control room, April 2020." },
 ];
