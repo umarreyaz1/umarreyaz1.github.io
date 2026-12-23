@@ -5,7 +5,7 @@ description: "A routine cardiology visit turned critical at a heart rate of 180.
 tags: [LeadershipInMedicine, Teamwork, Cardiology, EmergencyCare, HealthcareProfessionals, PatientCare, PSVT]
 ---
 
-Today, 3 February 2026, what began as a routine cardiology visit quickly turned critical. During vitals assessment, we identified a heart rate of 180 beats per minute. An ECG confirmed **Paroxysmal Supraventricular Tachycardia (PSVT)**.
+On 3 Feb 2026, what began as a routine cardiology visit quickly turned critical. During vitals assessment, we identified a heart rate of 180 beats per minute. An ECG confirmed **Paroxysmal Supraventricular Tachycardia (PSVT)**.
 
 In moments like these, no one works alone.
 
